@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solli AI — AI Notice Summarizer</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <img class="splash-logo" src="images/logo.png" alt="" />
+    <h1>SOLLI AI</h1>
+    <p>Periya notice. Chinna summary. Clear action.</p>
+    <div class="splash-bar"><i></i></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="logo-pill"><img src="images/logo.png" alt="Rathinam College logo" /></span>
+      <span>Solli AI</span>
+    </a>
+    <nav>
+      <a href="#summarizer">Summarizer</a>
+      <a href="#result">Result</a>
+      <a href="#history">History</a>
+      <a href="#how">How AI Works</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <span class="badge">AI Around Campus · Smart Notice Summarizer</span>
+        <h1>College notice puriyala?<br /><span>Solli AI sollum.</span></h1>
+        <p>Paste any long college notice. Solli AI gives a short summary, deadline, venue, action checklist, priority level and a simple Tanglish explanation — in seconds.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#summarizer">Try Summarizer</a>
+          <button class="btn btn-ghost" id="demoBtn" type="button">Load Demo Notice</button>
+        </div>
+        <div class="stats">
+          <article><strong id="statNotices">0</strong><span>Notices summarized</span></article>
+          <article><strong id="statSaved">0 min</strong><span>Reading time saved</span></article>
+          <article><strong>5</strong><span>Sample notices</span></article>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <img src="images/campus.jpg" alt="Rathinam College campus" />
+        <div class="mini-notice">
+          <span>Long notice</span>
+          <p>“All students are hereby informed that the registration for the placement training programme will close on…”</p>
+          <strong>↓ Solli AI</strong>
+          <p class="mini-summary">Register before the deadline. Bring your ID card. Venue: Seminar Hall.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" id="summarizer">
+      <div class="section-head">
+        <div>
+          <h2>📋 Notice Summarizer</h2>
+          <p>Paste a notice, upload a .txt file, or choose a sample notice.</p>
+        </div>
+        <span class="live-clock" id="liveClock">--:--:--</span>
+      </div>
+
+      <div class="sample-row" id="sampleRow"></div>
+
+      <label class="field-label" for="noticeTitle">Notice title</label>
+      <input id="noticeTitle" type="text" placeholder="Example: Placement Training Registration" />
+
+      <label class="field-label" for="noticeText">Paste full notice text</label>
+      <textarea id="noticeText" rows="11" placeholder="Paste the full college notice here..."></textarea>
+
+      <div class="input-meta">
+        <span id="wordCount">0 words</span>
+        <label class="upload-btn">
+          Upload .txt
+          <input id="fileInput" type="file" accept=".txt,text/plain" hidden />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary btn-big" id="analyzeBtn" type="button">✨ Summarize with AI</button>
+        <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel result-panel" id="result">
+      <div class="section-head">
+        <div>
+          <h2>🧠 AI Result</h2>
+          <p>Summary, important details and what you must do next.</p>
+        </div>
+        <span class="priority" id="priorityBadge">Waiting</span>
+      </div>
+
+      <div id="emptyResult" class="empty">
+        <div>🗞️</div>
+        <h3>No summary yet</h3>
+        <p>Choose a sample notice above and click “Summarize with AI”.</p>
+      </div>
+
+      <div id="resultContent" hidden>
+        <div class="result-grid">
+          <article class="result-card summary-card">
+            <h3>📌 Short Summary</h3>
+            <p id="summaryText"></p>
+            <div class="compression">
+              <span id="compressionText"></span>
+              <div class="bar"><i id="compressionBar"></i></div>
+            </div>
+          </article>
+
+          <article class="result-card">
+            <h3>🎯 Key Information</h3>
+            <dl class="key-info">
+              <div><dt>Category</dt><dd id="infoCategory">—</dd></div>
+              <div><dt>Date / Deadline</dt><dd id="infoDate">—</dd></div>
+              <div><dt>Time</dt><dd id="infoTime">—</dd></div>
+              <div><dt>Venue</dt><dd id="infoVenue">—</dd></div>
+              <div><dt>For whom</dt><dd id="infoAudience">—</dd></div>
+              <div><dt>Days left</dt><dd id="infoDaysLeft">—</dd></div>
+            </dl>
+          </article>
+
+          <article class="result-card">
+            <h3>✅ Action Checklist</h3>
+            <ul class="checklist" id="actionList"></ul>
+          </article>
+
+          <article class="result-card tanglish-card">
+            <h3>🗣️ Tanglish-la Simple-a</h3>
+            <p id="tanglishText"></p>
+          </article>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="voiceBtn" type="button">🔊 Voice Summary</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copy Summary</button>
+          <button class="btn btn-ghost" id="whatsappBtn" type="button">Share on WhatsApp</button>
+          <button class="btn btn-ghost" id="downloadBtn" type="button">Download .txt</button>
+          <button class="btn btn-ghost" id="remindBtn" type="button">🔔 Remind Me</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="section-head">
+        <div>
+          <h2>🕘 Summary History</h2>
+          <p>Saved in this browser. Click any item to open it again.</p>
+        </div>
+        <button class="btn btn-ghost" id="clearHistoryBtn" type="button">Clear History</button>
+      </div>
+      <div class="history-grid" id="historyGrid"></div>
+      <p class="empty-history" id="emptyHistory">No saved summaries yet.</p>
+    </section>
+
+    <section class="panel" id="how">
+      <h2>🤖 How the AI Works</h2>
+      <div class="how-grid">
+        <article><span>1</span><h3>Read</h3><p>The notice is split into sentences and important words are scored.</p></article>
+        <article><span>2</span><h3>Extract</h3><p>Dates, deadlines, time, venue, audience and action words are detected.</p></article>
+        <article><span>3</span><h3>Classify</h3><p>The notice is classified as exam, placement, fees, event, holiday or general.</p></article>
+        <article><span>4</span><h3>Explain</h3><p>A short summary, checklist, priority and Tanglish explanation are generated.</p></article>
+      </div>
+      <p class="formula">Sentence score = important keywords + dates/numbers + action words + first-sentence bonus</p>
+      <p class="note">Demo note: this version uses explainable rule-based NLP in the browser. A real college version can connect an LLM API and OCR for notice-board photos through a secure backend.</p>
+    </section>
+  </main>
+
+  <footer>
+    <img src="images/logo.png" alt="Rathinam College of Arts and Science logo" />
+    <p><strong>Solli AI</strong> · AI Notice Summarizer · Rathinam College</p>
+    <p>Periya notice. Chinna summary. Clear action.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+    <script>
+    function hideSplashNow() {
+      var splash = document.getElementById("splash");
+      if (splash) splash.classList.add("hide");
+    }
+    setTimeout(hideSplashNow, 2400);
+    document.getElementById("splash").addEventListener("click", hideSplashNow);
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
